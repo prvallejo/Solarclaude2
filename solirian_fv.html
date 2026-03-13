@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOLIRIAN — Diseñador FV Avanzado · Net-Billing Chile</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════
+   TOKENS & RESET
+═══════════════════════════════════ */
+:root{
+  --ink:       #0d1b2a;
+  --ink2:      #1d3557;
+  --ink3:      #2a4a7f;
+  --sky:       #e8f0fb;
+  --sol:       #f5a623;
+  --sol2:      #e09418;
+  --sol3:      #fde8ba;
+  --sol4:      #fffaf0;
+  --white:     #ffffff;
+  --off:       #f4f7fc;
+  --border:    #d5e0f0;
+  --muted:     #607899;
+  --green:     #0f7a3c;
+  --green-lt:  #d1fae5;
+  --red:       #be1c1c;
+  --red-lt:    #fee2e2;
+  --amber:     #b05c00;
+  --amber-lt:  #fef3c7;
+  --blue:      #1a4fb5;
+  --blue-lt:   #dbeafe;
+  --sh1:       0 2px 8px rgba(13,27,42,.08);
+  --sh2:       0 6px 24px rgba(13,27,42,.13);
+  --sh3:       0 16px 48px rgba(13,27,42,.18);
+  --r1: 6px; --r2: 12px; --r3: 18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:'DM Sans',sans-serif;background:var(--off);color:var(--ink);min-height:100vh;line-height:1.55;font-size:14px}
+
+/* ═══════════════════════════════════
+   HEADER
+═══════════════════════════════════ */
+.hdr{
+  background:var(--ink);
+  border-bottom:3px solid var(--sol);
+  position:sticky;top:0;z-index:300;
+  box-shadow:0 4px 24px rgba(0,0,0,.45);
+}
+.hdr-inner{
+  max-width:1560px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;height:66px;gap:1.5rem;
+}
+
+/* LOGO */
+.logo{display:flex;align-items:center;gap:13px;text-decoration:none;flex-shrink:0}
+.logo-mark{width:48px;height:48px;flex-shrink:0}
+.logo-text{line-height:1}
+.logo-name{
+  font-family:'Syne',sans-serif;font-size:1.7rem;font-weight:800;
+  color:#fff;letter-spacing:.04em;line-height:.9;
+}
+.logo-sub{
+  font-size:.52rem;font-weight:600;letter-spacing:.26em;
+  color:var(--sol);text-transform:uppercase;margin-top:3px;display:block;
+}
+
+.hdr-pills{display:flex;gap:7px;flex-wrap:wrap}
+.hpill{
+  padding:4px 12px;border-radius:99px;font-size:.62rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  background:rgba(245,166,35,.12);border:1px solid rgba(245,166,35,.3);
+  color:var(--sol);white-space:nowrap;
+}
+
+.author{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--r2);padding:7px 13px;flex-shrink:0;
+}
+.av{width:34px;height:34px;border-radius:50%;background:var(--sol);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:.82rem;color:var(--ink);flex-shrink:0}
+.aname{color:#fff;font-size:.78rem;font-weight:600;line-height:1.25}
+.arole{color:rgba(255,255,255,.45);font-size:.6rem;display:block}
+
+@media(max-width:860px){.hdr-pills{display:none}}
+@media(max-width:580px){.author .aname{display:none}}
+
+/* ═══════════════════════════════════
+   TABS
+═══════════════════════════════════ */
+.tabbar{background:var(--ink2);border-bottom:1px solid rgba(255,255,255,.08)}
+.tabbar-inner{max-width:1560px;margin:0 auto;display:flex;overflow-x:auto;padding:0 2rem;scrollbar-width:none}
+.tabbar-inner::-webkit-scrollbar{display:none}
+.tab{
+  padding:14px 20px;background:none;border:none;cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-size:.73rem;font-weight:600;
+  color:rgba(255,255,255,.42);text-transform:uppercase;letter-spacing:.1em;
+  border-bottom:3px solid transparent;margin-bottom:-1px;
+  transition:all .2s;white-space:nowrap;display:flex;align-items:center;gap:7px;
+}
+.tab.on{color:var(--sol);border-bottom-color:var(--sol);background:rgba(245,166,35,.06)}
+.tab:hover:not(.on){color:rgba(255,255,255,.75)}
+
+/* ═══════════════════════════════════
+   LAYOUT
+═══════════════════════════════════ */
+.wrap{max-width:1560px;margin:0 auto;padding:1.75rem 2rem}
+.pane{display:none}.pane.on{display:block}
+
+/* ═══════════════════════════════════
+   CARD SYSTEM
+═══════════════════════════════════ */
+.card{background:var(--white);border-radius:var(--r3);box-shadow:var(--sh1);overflow:hidden;border:1px solid var(--border)}
+.card+.card{margin-top:1.25rem}
+.chead{
+  background:linear-gradient(90deg,var(--ink) 0%,var(--ink2) 100%);
+  padding:11px 18px;display:flex;align-items:center;gap:9px;
+}
+.chead h3{font-family:'Syne',sans-serif;font-size:.82rem;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.12em}
+.icon{width:26px;height:26px;border-radius:5px;background:rgba(245,166,35,.18);display:flex;align-items:center;justify-content:center;font-size:.78rem;flex-shrink:0}
+.cbody{padding:18px}
+
+/* ═══════════════════════════════════
+   FIELDS
+═══════════════════════════════════ */
+.f{display:flex;flex-direction:column;gap:5px}
+.f label{font-size:.6rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+.f input,.f select{
+  padding:9px 12px;border:1.5px solid var(--border);border-radius:var(--r1);
+  font-family:'DM Sans',sans-serif;font-size:.87rem;font-weight:500;
+  color:var(--ink);background:#fafbfc;transition:border-color .18s,box-shadow .18s;width:100%;
+}
+.f input:focus,.f select:focus{outline:none;border-color:var(--ink3);box-shadow:0 0 0 3px rgba(42,74,127,.12);background:#fff}
+.f input[readonly]{background:#f2f5fb;cursor:default;font-weight:700;color:var(--ink)}
+.fok{border-color:var(--green)!important;background:#f0fdf6!important;color:var(--green)!important}
+.fwarn{border-color:var(--amber)!important;background:var(--amber-lt)!important;color:var(--amber)!important}
+.ferr{border-color:var(--red)!important;background:var(--red-lt)!important;color:var(--red)!important}
+
+/* ═══════════════════════════════════
+   GRIDS
+═══════════════════════════════════ */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:.85rem}
+@media(max-width:1200px){.g4,.g5{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.g2,.g3,.g4,.g5{grid-template-columns:1fr}.duo{flex-direction:column!important}}
+
+/* ═══════════════════════════════════
+   METRIC TILES
+═══════════════════════════════════ */
+.met{background:var(--white);border-radius:var(--r2);border:1.5px solid var(--border);padding:14px 16px;transition:box-shadow .2s,border-color .2s}
+.met:hover{box-shadow:var(--sh1)}
+.ml{font-size:.6rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-bottom:5px}
+.mv{font-family:'Syne',sans-serif;font-size:1.85rem;font-weight:800;color:var(--ink);line-height:1}
+.mu{font-size:.68rem;font-weight:500;color:var(--muted);margin-left:3px}
+.met.msol{border-color:var(--sol)}.met.msol .mv{color:var(--sol2)}
+.met.mgrn{border-color:var(--green)}.met.mgrn .mv{color:var(--green)}
+.met.mink{background:var(--ink);border-color:var(--ink)}.met.mink .ml{color:rgba(255,255,255,.45)}.met.mink .mv{color:var(--sol)}
+.met.sm .mv{font-size:1.25rem}
+
+/* ═══════════════════════════════════
+   BADGES
+═══════════════════════════════════ */
+.bdg{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.bok{background:var(--green-lt);color:#064e29}
+.bwarn{background:var(--amber-lt);color:#7c3d00}
+.berr{background:var(--red-lt);color:#7f1d1d}
+.binfo{background:var(--blue-lt);color:#1e3a8a}
+.bsol{background:var(--sol3);color:var(--sol2)}
+.bink{background:var(--ink);color:var(--sol)}
+
+/* ═══════════════════════════════════
+   ALERTS
+═══════════════════════════════════ */
+.alrt{padding:10px 14px;border-radius:var(--r1);font-size:.8rem;font-weight:500;display:flex;align-items:flex-start;gap:9px;line-height:1.55}
+.ai{background:var(--blue-lt);border-left:4px solid var(--blue);color:#1e3a8a}
+.aw{background:var(--amber-lt);border-left:4px solid var(--sol);color:#7c3d00}
+.ae{background:var(--red-lt);border-left:4px solid var(--red);color:#7f1d1d}
+.ag{background:var(--green-lt);border-left:4px solid var(--green);color:#064e29}
+
+/* ═══════════════════════════════════
+   BUTTONS
+═══════════════════════════════════ */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:var(--r1);font-family:'DM Sans',sans-serif;font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;cursor:pointer;border:none;transition:all .18s;text-decoration:none}
+.bink-btn{background:var(--ink);color:#fff}.bink-btn:hover{background:var(--ink3)}
+.bsol-btn{background:var(--sol);color:var(--ink)}.bsol-btn:hover{background:var(--sol2)}
+.bred-btn{background:var(--red);color:#fff}.bred-btn:hover{background:#9b1717}
+.bsm{padding:5px 12px;font-size:.66rem}
+
+/* ═══════════════════════════════════
+   DARK INFO BOX
+═══════════════════════════════════ */
+.dbox{background:linear-gradient(135deg,var(--ink) 0%,var(--ink2) 100%);border-radius:var(--r3);padding:18px 22px;color:#fff;border-bottom:4px solid var(--sol)}
+.dbox h4{font-family:'Syne',sans-serif;font-size:.88rem;font-weight:700;color:var(--sol);text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px}
+.di{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.77rem}
+.dk{color:rgba(245,166,35,.8);font-weight:700;min-width:115px;flex-shrink:0}
+.dv{color:rgba(255,255,255,.82)}
+
+/* ═══════════════════════════════════
+   HERO PANEL
+═══════════════════════════════════ */
+.hero{
+  background:linear-gradient(135deg,var(--ink) 0%,var(--ink2) 60%,var(--ink3) 100%);
+  border-radius:var(--r3);padding:28px 32px;position:relative;overflow:hidden;
+  border-bottom:5px solid var(--sol);box-shadow:var(--sh2);
+}
+.hero::before{content:'';position:absolute;right:-40px;top:-40px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(245,166,35,.14) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'☀';position:absolute;right:20px;bottom:-20px;font-size:100px;opacity:.05;pointer-events:none;line-height:1}
+.httl{font-size:.62rem;font-weight:700;color:var(--sol);text-transform:uppercase;letter-spacing:.25em;margin-bottom:12px}
+.htxt{font-size:.97rem;color:rgba(255,255,255,.88);line-height:1.8;font-weight:300}
+.htxt strong{color:var(--sol);font-weight:700}
+
+/* ═══════════════════════════════════
+   PROGRESS
+═══════════════════════════════════ */
+.pgw{background:rgba(0,0,0,.22);border-radius:99px;overflow:hidden;height:7px}
+.pgf{height:100%;border-radius:99px;transition:width .5s ease}
+
+/* ═══════════════════════════════════
+   TABLE
+═══════════════════════════════════ */
+.tbl{width:100%;border-collapse:collapse;font-size:.79rem}
+.tbl th{background:var(--ink);color:#fff;padding:9px 12px;font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;text-align:left;white-space:nowrap}
+.tbl td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:var(--sky)}
+.tbl tfoot td{font-weight:700;background:var(--sky)}
+.tbl-wrap{overflow-x:auto;border-radius:var(--r1);border:1px solid var(--border)}
+
+/* ═══════════════════════════════════
+   WIRE / VOLTAGE DROP MODULE
+═══════════════════════════════════ */
+.wcard{
+  border:2px solid var(--border);border-radius:var(--r2);
+  margin-bottom:10px;overflow:hidden;
+  transition:border-color .22s,box-shadow .22s;
+  background:var(--white);
+}
+.wcard:hover{box-shadow:var(--sh1)}
+.wcard.wok{border-color:var(--green)}
+.wcard.wwarn{border-color:var(--amber)}
+.wcard.werr{border-color:var(--red)}
+
+.whead{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 16px;cursor:pointer;user-select:none;
+  gap:12px;flex-wrap:wrap;
+  background:linear-gradient(90deg,#f9fbff,var(--off));
+}
+.whead-l{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wtype{
+  font-family:'Syne',sans-serif;font-size:.72rem;font-weight:800;
+  text-transform:uppercase;letter-spacing:.1em;padding:3px 11px;border-radius:4px;
+  white-space:nowrap;flex-shrink:0;
+}
+.wdc{background:var(--sol3);color:var(--sol2)}
+.wac{background:var(--blue-lt);color:var(--blue)}
+.wname{
+  border:none;background:transparent;font-weight:700;font-size:.88rem;
+  color:var(--ink);width:160px;padding:2px 5px;border-radius:4px;
+  font-family:'DM Sans',sans-serif;transition:background .15s;
+}
+.wname:focus{outline:2px solid var(--sol);background:#fff}
+
+.wrpill{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;
+  padding:5px 16px;border-radius:6px;min-width:88px;text-align:center;
+  transition:all .3s;flex-shrink:0;
+}
+.wrp-none{background:var(--off);color:var(--muted)}
+.wrp-ok{background:var(--green-lt);color:var(--green)}
+.wrp-warn{background:var(--amber-lt);color:var(--amber)}
+.wrp-err{background:var(--red-lt);color:var(--red)}
+
+.wbody{padding:16px;background:#fff;border-top:1px solid var(--border)}
+.wfields{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px;align-items:end}
+
+.vdbarw{height:6px;background:#e8eef8;border-radius:99px;overflow:hidden;width:160px;margin-top:5px}
+.vdbar{height:100%;border-radius:99px;transition:width .4s ease,background .3s}
+
+.tip-box{
+  margin-top:10px;padding:8px 12px;border-radius:var(--r1);
+  background:var(--sol4);border-left:3px solid var(--sol);
+  font-size:.72rem;color:var(--ink2);line-height:1.6;
+}
+
+/* ═══════════════════════════════════
+   SUPPLIER CARDS
+═══════════════════════════════════ */
+.sup{border:1.5px solid var(--border);border-radius:var(--r3);overflow:hidden;margin-top:1.25rem;background:var(--white);transition:box-shadow .2s}
+.sup:hover{box-shadow:var(--sh2)}
+.sup-hd{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;gap:12px;flex-wrap:wrap;background:linear-gradient(90deg,var(--sky),var(--white))}
+.sup-logo{width:48px;height:48px;border-radius:var(--r1);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0}
+.sup-nm{font-family:'Syne',sans-serif;font-weight:700;font-size:.92rem;color:var(--ink)}
+.sup-url{font-size:.68rem;color:var(--blue);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:3px;margin-top:2px}
+.sup-url:hover{text-decoration:underline}
+.sup-filters{padding:9px 18px;background:var(--off);border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:flex;gap:6px;flex-wrap:wrap}
+.flt{background:#e5ecf7;border:none;border-radius:99px;padding:4px 13px;font-size:.65rem;font-weight:700;cursor:pointer;color:var(--muted);transition:all .15s;font-family:'DM Sans',sans-serif}
+.flt.on,.flt:hover{background:var(--ink);color:#fff}
+.plist{padding:10px 18px;display:flex;flex-direction:column;gap:7px}
+.pitem{
+  background:#fff;border:1.5px solid var(--border);border-radius:var(--r1);
+  padding:9px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  transition:border-color .15s,box-shadow .15s;
+}
+.pitem:hover{border-color:var(--ink3);box-shadow:var(--sh1)}
+.pinfo{flex:1;min-width:0}
+.pnm{font-weight:700;font-size:.8rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pmeta{font-size:.67rem;color:var(--muted);margin-top:1px;line-height:1.5}
+.pprice{font-family:'Syne',sans-serif;font-weight:800;font-size:.9rem;color:var(--green);white-space:nowrap;margin-right:8px;flex-shrink:0}
+.pick{
+  background:var(--sol);color:var(--ink);border:none;border-radius:5px;
+  padding:5px 12px;font-size:.63rem;font-weight:700;cursor:pointer;
+  font-family:'DM Sans',sans-serif;text-transform:uppercase;transition:background .15s;white-space:nowrap;flex-shrink:0;
+}
+.pick:hover{background:var(--sol2)}
+.view-web{
+  display:inline-flex;align-items:center;gap:4px;padding:5px 10px;
+  border-radius:5px;font-size:.63rem;font-weight:700;text-decoration:none;
+  background:var(--ink);color:#fff;text-transform:uppercase;white-space:nowrap;flex-shrink:0;transition:background .15s;
+}
+.view-web:hover{background:var(--ink3)}
+
+/* ═══════════════════════════════════
+   SELECTED EQUIPMENT ROW
+═══════════════════════════════════ */
+.sel-row{
+  flex:1;min-width:200px;display:flex;align-items:center;gap:9px;
+  padding:9px 13px;border-radius:var(--r1);border:1.5px solid var(--border);
+  background:#fff;
+}
+.sel-row.hit{border-color:var(--green);background:var(--green-lt)}
+
+/* ═══════════════════════════════════
+   PROCESS STEPS
+═══════════════════════════════════ */
+.steps{display:flex;flex-direction:column;gap:12px}
+.step{display:flex;gap:12px}
+.snum{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:.8rem;flex-shrink:0}
+.ss{background:var(--sol);color:var(--ink)}
+.sn{background:var(--ink2);color:#fff}
+.sg{background:var(--green);color:#fff}
+.scnt strong{font-size:.83rem;font-weight:700;color:var(--ink)}
+.scnt p{font-size:.75rem;color:var(--muted);margin-top:2px;line-height:1.5}
+
+/* ═══════════════════════════════════
+   MISC UTILS
+═══════════════════════════════════ */
+.sttl{font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.75rem;display:flex;align-items:center;gap:10px}
+.sttl::after{content:'';flex:1;height:1.5px;background:linear-gradient(to right,var(--border),transparent)}
+.sp{margin-top:1.25rem}
+.sp2{margin-top:.9rem}
+.hr{border:none;border-top:1px solid var(--border);margin:1.1rem 0}
+.tmuted{color:var(--muted);font-size:.75rem}
+.fw7{font-weight:700}
+.fr{display:flex;align-items:center;gap:9px}
+.fsb{display:flex;align-items:center;justify-content:space-between;gap:10px}
+
+@media print{.hdr,.tabbar,.btn,.pick,.view-web,.flt{display:none!important}.pane{display:block!important}}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<div class="hdr">
+<div class="hdr-inner">
+
+  <!-- LOGO fiel a imagen oficial Solirian: 4 paneles azul marino arriba-izq + 4 paneles dorado abajo-der -->
+  <a class="logo" href="#">
+    <svg class="logo-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g transform="rotate(-20 24 24)">
+        <!-- Paneles azul marino (mitad superior-izq) -->
+        <rect x="2"  y="3"  width="10" height="7" rx="1.3" fill="#1d3557"/>
+        <rect x="14" y="3"  width="10" height="7" rx="1.3" fill="#2a4a7f"/>
+        <rect x="2"  y="12" width="10" height="7" rx="1.3" fill="#2a4a7f"/>
+        <rect x="14" y="12" width="10" height="7" rx="1.3" fill="#1d3557"/>
+        <!-- Paneles dorado (mitad inferior-der) -->
+        <rect x="24" y="26" width="10" height="7" rx="1.3" fill="#f5a623"/>
+        <rect x="36" y="26" width="10" height="7" rx="1.3" fill="#fbc94e"/>
+        <rect x="24" y="35" width="10" height="7" rx="1.3" fill="#fbc94e"/>
+        <rect x="36" y="35" width="10" height="7" rx="1.3" fill="#f5a623"/>
+      </g>
+    </svg>
+    <div class="logo-text">
+      <div class="logo-name">SOLIRIAN</div>
+      <span class="logo-sub">Ingeniería Solar Avanzada</span>
+    </div>
+  </a>
+
+  <div class="hdr-pills">
+    <span class="hpill">Ley Net-Billing N°21.118</span>
+    <span class="hpill">Hasta 300 kWp</span>
+    <span class="hpill">NCh Elec.4 · SEC Chile</span>
+  </div>
+
+  <div class="author">
+    <div class="av">PV</div>
+    <div>
+      <div class="aname">Patricio Vallejo</div>
+      <span class="arole">Constructor Civil</span>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ TABS ═══ -->
+<div class="tabbar">
+<div class="tabbar-inner">
+  <button class="tab on"  onclick="goTab('t1',this)">⚡ Dimensionamiento</button>
+  <button class="tab"     onclick="goTab('t2',this)">🔌 Cableado &amp; Caída V</button>
+  <button class="tab"     onclick="goTab('t3',this)">🛒 Equipos &amp; Proveedores</button>
+  <button class="tab"     onclick="goTab('t4',this)">📋 Normativa</button>
+  <button class="tab"     onclick="goTab('t5',this)">📊 Informe</button>
+</div>
+</div>
+
+<div class="wrap">
+
+<!-- ══════════════════════════════════════
+   TAB 1 · DIMENSIONAMIENTO
+══════════════════════════════════════ -->
+<div id="t1" class="pane on">
+<div style="display:flex;gap:1.5rem;align-items:start" class="duo">
+
+  <!-- ── LEFT ── -->
+  <div style="width:320px;flex-shrink:0;display:flex;flex-direction:column;gap:1.25rem">
+
+    <div class="card">
+      <div class="chead"><div class="icon">📥</div><h3>Datos del Proyecto</h3></div>
+      <div class="cbody" style="display:flex;flex-direction:column;gap:12px">
+        <div class="f"><label>Nombre del Proyecto</label><input type="text" id="p-nom" value="Proyecto Solirian" oninput="calc()"></div>
+        <div class="g2">
+          <div class="f"><label>Cliente</label><input type="text" id="p-cli" value="—" oninput="calc()"></div>
+          <div class="f"><label>Región</label>
+            <select id="p-reg" onchange="updHSP()">
+              <option value="15">XV Arica (6.2)</option><option value="1">I Tarapacá (6.0)</option>
+              <option value="2">II Antofagasta (6.5)</option><option value="3">III Atacama (6.3)</option>
+              <option value="4">IV Coquimbo (5.8)</option><option value="5">V Valparaíso (5.2)</option>
+              <option value="13" selected>RM Metropolitana (5.0)</option><option value="6">VI O'Higgins (4.8)</option>
+              <option value="7">VII Maule (4.6)</option><option value="16">XVI Ñuble (4.4)</option>
+              <option value="8">VIII Biobío (4.2)</option><option value="9">IX Araucanía (4.0)</option>
+              <option value="14">XIV Los Ríos (3.8)</option><option value="10">X Los Lagos (3.6)</option>
+              <option value="11">XI Aysén (3.2)</option><option value="12">XII Magallanes (3.0)</option>
+            </select>
+          </div>
+        </div>
+        <div class="g2">
+          <div class="f"><label>Método entrada</label>
+            <select id="p-tipo" onchange="toggleI()">
+              <option value="kWh">kWh / mes</option><option value="CLP">Boleta $ CLP</option>
+            </select>
+          </div>
+          <div class="f"><label id="lbl-c">Consumo mensual (kWh)</label>
+            <input type="number" id="p-cons" value="350" min="1" oninput="calc()">
+          </div>
+        </div>
+        <div class="f"><label>Tarifa eléctrica</label>
+          <select id="p-tar" onchange="updTar()">
+            <option value="145">BT1 — Residencial ≤10 kW · 145 $/kWh</option>
+            <option value="138">BT2 — General BT · 138 $/kWh</option>
+            <option value="132">BT3 — Alta demanda BT · 132 $/kWh</option>
+            <option value="120">AT — Alta tensión · 120 $/kWh</option>
+          </select>
+        </div>
+        <div class="f"><label>Hábito de consumo</label>
+          <select id="p-hab" onchange="calc()">
+            <option value="0.75">Diurno intensivo — 75% autoconsumo</option>
+            <option value="0.65">Mayormente diurno — 65%</option>
+            <option value="0.45" selected>Mixto balanceado — 45%</option>
+            <option value="0.30">Mayormente nocturno — 30%</option>
+            <option value="0.15">Nocturno / industrial — 15%</option>
+          </select>
+        </div>
+        <div class="f"><label>Módulo fotovoltaico (Wp)</label>
+          <select id="p-mod" onchange="calc()">
+            <option value="400">400 Wp</option><option value="450">450 Wp</option>
+            <option value="500">500 Wp</option><option value="550" selected>550 Wp</option>
+            <option value="600">600 Wp</option><option value="665">665 Wp — Bifacial</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="dbox">
+      <h4>🔧 Base Técnica de Cálculo</h4>
+      <div class="di"><span class="dk">HSP Región:</span><span class="dv" id="d-hsp">5.0 hrs/día</span></div>
+      <div class="di"><span class="dk">Factor PR:</span><span class="dv">80% (IEC 61724)</span></div>
+      <div class="di"><span class="dk">Precio compra:</span><span class="dv" id="d-pc">145 $/kWh</span></div>
+      <div class="di"><span class="dk">Precio inyección:</span><span class="dv">85 $/kWh (nodo BT)</span></div>
+      <div class="di"><span class="dk">Límite Net-Billing:</span><span class="dv">300 kWp — Ley 21.118</span></div>
+      <div class="di"><span class="dk">Degradación:</span><span class="dv">0.5%/año</span></div>
+      <div class="di"><span class="dk">CO₂ factor SIC:</span><span class="dv">0.404 kg/kWh</span></div>
+    </div>
+  </div>
+
+  <!-- ── RIGHT ── -->
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1.25rem">
+
+    <div class="hero">
+      <div class="httl">📊 Resumen Ejecutivo — Sistema FV Net-Billing</div>
+      <p class="htxt" id="r-hero">Ingresa los parámetros para generar el análisis fotovoltaico.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+        <span class="bdg binfo">⚡ Net-Billing</span>
+        <span class="bdg bok" id="b-lim">✓ Dentro de 300 kWp</span>
+        <span class="bdg bsol" id="b-tar">BT1</span>
+      </div>
+    </div>
+
+    <div class="g4">
+      <div class="met msol"><div class="ml">Potencia Sistema</div><div class="mv"><span id="m-kwp">0.00</span><span class="mu">kWp</span></div></div>
+      <div class="met"><div class="ml">Módulos FV</div><div class="mv"><span id="m-mods">0</span><span class="mu">uds</span></div></div>
+      <div class="met"><div class="ml">Área Instalación</div><div class="mv"><span id="m-area">0.0</span><span class="mu">m²</span></div></div>
+      <div class="met mink"><div class="ml">Generación Anual</div><div class="mv"><span id="m-genA">0</span><span class="mu">kWh</span></div></div>
+    </div>
+
+    <div class="card">
+      <div class="chead"><div class="icon">💰</div><h3>Análisis Económico Net-Billing</h3></div>
+      <div class="cbody">
+        <div class="g3">
+          <div class="met mgrn sm"><div class="ml">Ahorro anual</div><div class="mv"><span id="m-ahoA">$0</span></div></div>
+          <div class="met sm"><div class="ml">Valor inyectado/año</div><div class="mv"><span id="m-inyA">$0</span></div></div>
+          <div class="met sm"><div class="ml">Payback estimado</div><div class="mv"><span id="m-pay">—</span><span class="mu">años</span></div></div>
+        </div>
+        <div class="hr"></div>
+        <div style="display:flex;justify-content:space-between;font-size:.66rem;font-weight:700;margin-bottom:6px">
+          <span style="color:var(--sol2)">☀️ Autoconsumo: <span id="p-auto">45</span>%</span>
+          <span style="color:var(--blue)">🔁 Inyección red: <span id="p-iny">55</span>%</span>
+        </div>
+        <div class="pgw"><div id="bar-a" class="pgf" style="background:linear-gradient(to right,var(--sol),var(--sol2));width:45%"></div></div>
+        <p id="r-hab" class="tmuted sp2">—</p>
+        <div class="hr"></div>
+        <div class="g4">
+          <div><div class="ml">kWh/mes</div><div class="fw7" style="font-size:.95rem;color:var(--ink)" id="m-kwm">350</div></div>
+          <div><div class="ml">Gen./mes</div><div class="fw7" style="font-size:.95rem;color:var(--ink)" id="m-gm">0</div></div>
+          <div><div class="ml">Ahorro 25 años</div><div class="fw7" style="font-size:.95rem;color:var(--green)" id="m-a25">$0</div></div>
+          <div><div class="ml">CO₂ evitado/año</div><div class="fw7" style="font-size:.95rem;color:var(--green)" id="m-co2">0 ton</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="chead"><div class="icon">📈</div><h3>Referencia de Inversión</h3></div>
+      <div class="cbody">
+        <div class="g3">
+          <div class="met sm"><div class="ml">Inversión estimada</div><div class="mv"><span id="m-inv">$0</span></div></div>
+          <div class="met sm"><div class="ml">Costo/Wp instalado</div><div class="mv">850<span class="mu">$/Wp</span></div></div>
+          <div class="met sm"><div class="ml">$/kWh generado (25a)</div><div class="mv"><span id="m-ckwh">$0</span></div></div>
+        </div>
+        <div class="alrt ai sp2">ℹ️ Referencia mercado Chile 2025: USD 0.60–0.85/Wp instalado (equipos + mano de obra + ingeniería + tramitación SEC/distribuidora).</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div><!-- /t1 -->
+
+
+<!-- ══════════════════════════════════════
+   TAB 2 · CABLEADO & CAÍDA DE TENSIÓN
+══════════════════════════════════════ -->
+<div id="t2" class="pane">
+
+  <div class="alrt ai" style="margin-bottom:1.25rem">
+    ⚡ <strong>Norma SEC / NCh Elec.4 / 2003:</strong> &nbsp;
+    Tramos DC ≤ <strong>1.5%</strong> &nbsp;·&nbsp; Tramos AC ≤ <strong>3.0%</strong> &nbsp;·&nbsp; Sistema total ≤ <strong>3.0%</strong>
+    &nbsp;·&nbsp; <em>DC: ΔV% = (2·L·I)/(σ·S·V)·100</em> &nbsp;·&nbsp;
+    <em>AC trifásico: ΔV% = (√3·L·I)/(σ·S·V)·100</em>
+  </div>
+
+  <!-- Parámetros globales -->
+  <div class="card">
+    <div class="chead"><div class="icon">⚙️</div><h3>Parámetros Globales del Sistema Eléctrico</h3></div>
+    <div class="cbody">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:.9rem">
+        <div class="f"><label>Tensión Voc string DC (V)</label><input type="number" id="g-vdc" value="600" min="100" max="1500" oninput="recalc()"></div>
+        <div class="f"><label>Isc string DC (A)</label><input type="number" id="g-idc" value="12.5" min="1" step=".1" oninput="recalc()"></div>
+        <div class="f"><label>Tensión AC inversor</label>
+          <select id="g-vac" onchange="recalc()">
+            <option value="220">220 V — Monofásico</option>
+            <option value="380" selected>380 V — Trifásico</option>
+          </select>
+        </div>
+        <div class="f"><label>Corriente AC nominal (A)</label><input type="number" id="g-iac" value="22" min="1" step=".1" oninput="recalc()"></div>
+        <div class="f"><label>Material conductor</label>
+          <select id="g-mat" onchange="recalc()">
+            <option value="56">Cobre — σ 56 m/Ω·mm²</option>
+            <option value="35">Aluminio — σ 35 m/Ω·mm²</option>
+          </select>
+        </div>
+        <div class="f"><label>Tipo cable DC</label>
+          <select id="g-dct"><option>H1Z2Z2-K (solar 1.8kV)</option><option>USE-2 (600V)</option></select>
+        </div>
+        <div class="f"><label>Tipo cable AC</label>
+          <select id="g-act"><option>THHW-90</option><option>NYY</option><option>XLPE</option></select>
+        </div>
+        <div class="f"><label>Factor corrección temp.</label><input type="number" id="g-ft" value="0.87" step=".01" min=".5" max="1" oninput="recalc()"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRAMOS DC -->
+  <div class="card sp">
+    <div class="chead"><div class="icon">🌞</div><h3>Tramos DC — Paneles → Caja de Strings → Inversor</h3></div>
+    <div class="cbody">
+      <div class="fsb" style="margin-bottom:14px;flex-wrap:wrap;gap:8px">
+        <div class="fr">
+          <button class="btn bink-btn" onclick="addRow('dc')">＋ Agregar Tramo DC</button>
+          <span class="bdg bwarn">Límite ≤ 1.5%</span>
+          <span class="tmuted">Un tramo = un string o grupo de strings en paralelo</span>
+        </div>
+      </div>
+      <div id="rows-dc"></div>
+      <div id="sum-dc"></div>
+    </div>
+  </div>
+
+  <!-- TRAMOS AC -->
+  <div class="card sp">
+    <div class="chead"><div class="icon">🔌</div><h3>Tramos AC — Inversor → Tablero General → Medidor Net-Billing</h3></div>
+    <div class="cbody">
+      <div class="fsb" style="margin-bottom:14px;flex-wrap:wrap;gap:8px">
+        <div class="fr">
+          <button class="btn bink-btn" onclick="addRow('ac')">＋ Agregar Tramo AC</button>
+          <span class="bdg binfo">Límite ≤ 3.0%</span>
+          <span class="tmuted">Incluye tramo inversor–tablero y tablero–medidor bidireccional</span>
+        </div>
+      </div>
+      <div id="rows-ac"></div>
+      <div id="sum-ac"></div>
+    </div>
+  </div>
+
+  <!-- Resumen consolidado -->
+  <div class="card sp">
+    <div class="chead"><div class="icon">📊</div><h3>Resumen Consolidado — Verificación Normativa Completa</h3></div>
+    <div class="cbody">
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr>
+            <th>#</th><th>Tramo</th><th>Tipo</th><th>Long. (m)</th>
+            <th>Sección (mm²)</th><th>I (A)</th><th>V nominal (V)</th>
+            <th>ΔV (V)</th><th>ΔV (%)</th><th>Límite</th><th>Estado</th>
+          </tr></thead>
+          <tbody id="tbl-vd"></tbody>
+        </table>
+      </div>
+      <div id="vd-total" class="sp2"></div>
+    </div>
+  </div>
+
+  <!-- Tablas normalizadas -->
+  <div class="card sp">
+    <div class="chead"><div class="icon">📐</div><h3>Tablas de Secciones Normalizadas — NCh Elec. 4/2003 · SEC Chile</h3></div>
+    <div class="cbody">
+      <div class="g2">
+        <div>
+          <div class="sttl">Cable DC — H1Z2Z2-K Solar 1.8 kV</div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Sección</th><th>Imax (A)</th><th>Tipo norma</th><th>Montaje</th></tr></thead>
+              <tbody>
+                <tr><td>4 mm²</td><td>30 A</td><td>H1Z2Z2-K</td><td>Libre / canaleta</td></tr>
+                <tr><td>6 mm²</td><td>40 A</td><td>H1Z2Z2-K</td><td>Libre / canaleta</td></tr>
+                <tr><td>10 mm²</td><td>55 A</td><td>H1Z2Z2-K</td><td>Libre / bandeja</td></tr>
+                <tr><td>16 mm²</td><td>75 A</td><td>H1Z2Z2-K</td><td>Libre / bandeja</td></tr>
+                <tr><td>25 mm²</td><td>100 A</td><td>H1Z2Z2-K</td><td>Conduit / bandeja</td></tr>
+                <tr><td>35 mm²</td><td>125 A</td><td>H1Z2Z2-K</td><td>Conduit / bandeja</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <div class="sttl">Cable AC — THHW / NYY BT</div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Sección</th><th>Imax (A)</th><th>Tipo norma</th><th>Montaje</th></tr></thead>
+              <tbody>
+                <tr><td>4 mm²</td><td>32 A</td><td>THHW/NYY</td><td>Conduit / bandeja</td></tr>
+                <tr><td>6 mm²</td><td>41 A</td><td>THHW/NYY</td><td>Conduit / bandeja</td></tr>
+                <tr><td>10 mm²</td><td>57 A</td><td>THHW/NYY</td><td>Conduit / bandeja</td></tr>
+                <tr><td>16 mm²</td><td>76 A</td><td>THHW/NYY</td><td>Conduit / bandeja</td></tr>
+                <tr><td>25 mm²</td><td>101 A</td><td>THHW/NYY</td><td>Bandeja / tierra</td></tr>
+                <tr><td>35 mm²</td><td>125 A</td><td>THHW/NYY</td><td>Bandeja / tierra</td></tr>
+                <tr><td>50 mm²</td><td>153 A</td><td>THHW/NYY</td><td>Bandeja / tierra</td></tr>
+                <tr><td>70 mm²</td><td>196 A</td><td>THHW/NYY</td><td>Bandeja / tierra</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /t2 -->
+
+
+<!-- ══════════════════════════════════════
+   TAB 3 · EQUIPOS & PROVEEDORES
+══════════════════════════════════════ -->
+<div id="t3" class="pane">
+
+  <div class="alrt ai" style="margin-bottom:1.25rem">
+    🛒 Catálogo de equipos de los cuatro principales proveedores en Chile. Haz clic en <strong>Seleccionar</strong> para agregar al proyecto y en <strong>Ver web</strong> para ir directamente a la tienda y verificar stock, precio actualizado y especificaciones.
+  </div>
+
+  <!-- Seleccionados -->
+  <div class="card">
+    <div class="chead"><div class="icon">✅</div><h3>Equipos del Proyecto Actual</h3></div>
+    <div class="cbody">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+        <div class="sel-row" id="sel-i"><span class="bdg bwarn">Inversor</span><span id="si-txt" style="font-size:.79rem;color:var(--muted)">No seleccionado</span></div>
+        <div class="sel-row" id="sel-p"><span class="bdg bsol">Módulo FV</span><span id="sp-txt" style="font-size:.79rem;color:var(--muted)">No seleccionado</span></div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Tipo</th><th>Equipo</th><th>Proveedor</th><th>Precio Ref.</th><th>Web</th><th></th></tr></thead>
+          <tbody id="eq-tb"></tbody>
+        </table>
+      </div>
+      <p id="eq-empty" class="tmuted" style="padding:8px 0">Sin equipos seleccionados aún. Navega el catálogo abajo.</p>
+    </div>
+  </div>
+
+  <!-- TODO SOLAR CHILE -->
+  <div class="sup">
+    <div class="sup-hd">
+      <div style="display:flex;align-items:center;gap:11px">
+        <div class="sup-logo" style="background:#fff8e1">☀️</div>
+        <div>
+          <div class="sup-nm">Todo Solar Chile</div>
+          <a class="sup-url" href="https://www.todosolarchile.com" target="_blank">🔗 www.todosolarchile.com ↗</a>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="bdg bok">Stock Nacional</span><span class="bdg binfo">Santiago · Despacho Chile</span></div>
+    </div>
+    <div class="sup-filters">
+      <button class="flt on" onclick="flt('tsc','all',this)">Todos</button>
+      <button class="flt" onclick="flt('tsc','inv',this)">Inversores</button>
+      <button class="flt" onclick="flt('tsc','pan',this)">Módulos FV</button>
+      <button class="flt" onclick="flt('tsc','acc',this)">Accesorios</button>
+    </div>
+    <div class="plist" id="tsc-list">
+      <div class="pitem" data-cat="inv">
+        <div class="pinfo"><div class="pnm">Growatt MIN 3000TL-XH — 3 kW Monofásico Híbrido</div><div class="pmeta">MPPT: 1 | Voc máx: 550 V | 10 años garantía | ShinePhone app | IP65</div></div>
+        <span class="pprice">~$420.000</span>
+        <button class="pick" onclick="addEq('inv','Growatt MIN 3000TL-XH 3kW','todosolarchile.com','~$420.000','https://www.todosolarchile.com')">Seleccionar</button>
+        <a class="view-web" href="https://www.todosolarchile.com" target="_blank">Ver web ↗</a>
+      </div>
+      <div class="pitem" data-cat="inv">
+        <div class="pinfo"><div class="pnm">Growatt MID 10KTL3-X — 10 kW Trifásico</div><div class="pmeta">MPPT: 2 | Voc: 600 V | IP65 | WiFi Shine Monitor | RS485</div></div>
+        <span class="pprice">~$840.000</span>
+        <button class="pick" onclick="addEq('inv','Growatt MID 10KTL3-X 10kW','todosolarchile.com','~$840.000','https://www.todosolarchile.com')">Seleccionar</button>
+        <a class="view-web" href="https://www.todosolarchile.com" target="_blank">Ver web ↗</a>
+      </div>
+      <div class="pitem" data-cat="inv">
+        <div class="pinfo"><div class="pnm">Solis S5-GR3P20K — 20 kW Trifásico</div><div class="pmeta">MPPT: 4 | Voc: 1000 V | IP65 | WiFi + RS485 | LVRT/HVRT</div></div>
+        <span class="pprice">~$1.650.000</span>
+        <button class="pick" onclick="addEq('inv','Solis S5-GR3P20K 20kW','todosolarchile.com','~$1.650.000','https://www.todosolarchile.com')">Seleccionar</button>
+        <a class="view-web" href="https://www.todosolarchile.com" target="_blank">Ver web ↗</a>
+      </div>
+      <div class="pitem" data-cat="inv">
+        <div class="pinfo"><div class="pnm">Solis S5-GR3P100K — 100 kW Trifásico</div><div class="pmeta">MPPT: 10 | Voc: 1100 V | Anti-islanding IEC | Apto PMGD 300 kWp</div></div>
+        <span class="pprice">~$5.800.000</span>
+        <button class="pick" onclick="addEq('inv','Solis S5-GR3P100K 100kW','todosolarchile.com','~$5.800.000','https://www.todosolarchile.com')">Seleccionar</button>
+        <a class="view-web" href="https://www.todosolarchile.com" target="_blank">Ver web ↗</a>
+      </div>
+      <div class="pitem" data-cat="pan">
+        <div class="pinfo"><div class="pnm">Jinko JKM550M-72HL4-V — 550 Wp Monocristalino</div><div class="pmeta">Ef: 21.3% | Half-cell MBB | Dim: 2278×1134 mm | 25 años potencia</div></div>
+        <span class="pprice">~$95.000</span>
+        <button class="pick" onclick="addEq('pan','Jinko JKM550M-72HL4-V 550Wp','todosolarchile.com','~$95.000','https://www.todosolarchile.com')">Seleccionar</button>
+        <a class="view-web" href="https://www.todosolarchile.com" target="_blank">Ver web ↗</a>
+      </div>
+      <div class="pitem" data-cat="pan">
+        <div class="pinfo"><div class="pnm">Longi LR5-72HPH-555M — 555 Wp Hi-MO5</div><div class="pmeta">Ef: 21.4% | Half-cell | Dim: 2256×1133 mm | Degradación ≤0.45%/año</div></div>
+        <span class="pprice">~$98.000</span>
+        <button class="pick" onclick="addEq('pan','Longi LR5-72HPH-555M 555Wp','todosolarchile.com','~$98.000','https://www.todosolarchile.com')">Seleccionar</button>
+        <a class="view-web" href="https://www.todosolarchile.com" target="_blank">Ver web ↗</a>
+      </div>
+      <div class="pitem" data-cat="acc">
+        <div class="pinfo"><div class="pnm">String Box 4E/1S 1000 VDC — Fusibles gPV incluidos</div><div class="pmeta">4 entradas · 1 salida | IEC 60269-6 | IP65 | Riel DIN</div></div>
+        <span class="pprice">~$65.000</span>
+        <button class="pick" onclick="addEq('acc','String Box 4E/1S 1000VDC c/fusibles','todosolarchile.com','~$65.000','https://www.todosolarchile.com')">Seleccionar</button>
+        <a class="view-web" href="https://www.todosolarchile.com" target="_blank">Ver web ↗</a>
+      </div>
+      <div class="pitem" data-cat="acc">
+        <div class="pinfo"><div class="pnm">DPS Type 2 DC 1000 V — Descargador de sobretensión FV</div><div class="pmeta">Imax: 40 kA | UC: 1000 V | IEC 61643-31 | Para string box</div></div>
+        <span class="pprice">~$28.000</span>
+        <button class="pick" onclick="addEq('acc','DPS Type 2 DC 1000V','todosolarchile.com','~$28.000','https://www.todosolarchile.com')">Seleccionar</button>
+        <a class="view-web" href="https://www.todosolarchile.com" target="_blank">Ver web ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ESOL CHILE -->
+  <div class="sup">
+    <div class="sup-hd">
+      <div style="display:flex;align-items:center;gap:11px">
+        <div class="sup-logo" style="background:#e8f5e9">🌿</div>
+        <div>
+          <div class="sup-nm">eSol Chile</div>
+          <a class="sup-url" href="https://www.esol.cl" target="_blank">🔗 www.esol.cl ↗</a>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="bdg binfo">Despacho Nacional</span><span class="bdg bok">Marcas Premium</span></div>
+    </div>
+    <div class="sup-filters">
+      <button class="flt on" onclick="flt('esol','all',this)">Todos</button>
+      <button class="flt" onclick="flt('esol','inv',this)">Inversores</button>
+      <button class="flt" onclick="flt('esol','pan',this)">Módulos FV</button>
+      <button class="flt" onclick="flt('esol','opt',this)">Optimizadores</button>
+      <button class="flt" onclick="flt('esol','bat',this)">Baterías</button>
+    </div>
+    <div class="plist" id="esol-list">
+      <div class="pitem" data-cat="inv">
+        <div class="pinfo"><div class="pnm">Fronius Symo GEN24 6.0 Plus — 6 kW Híbrido</div><div class="pmeta">Backup integrado | MPPT: 2 | Solar.web | Fronius App | UPS función</div></div>
+        <span class="pprice">~$1.180.000</span>
+        <button class="pick" onclick="addEq('inv','Fronius Symo GEN24 6.0 Plus 6kW','esol.cl','~$1.180.000','https://www.esol.cl')">Seleccionar</button>
+        <a class="view-web" href="https://www.esol.cl" target="_blank">Ver web ↗</a>
+      </div>
+      <div class="pitem" data-cat="inv">
+        <div class="pinfo"><div class="pnm">SMA STP 25000TL-30 — 25 kW Trifásico</div><div class="pmeta">MPPT: 3 | Voc: 900 V | SMA Smart Connected | Webconnect | IP65</div></div>
+        <span class="pprice">~$1.950.000</span>
+        <button class="pick" onclick="addEq('inv','SMA STP 25000TL-30 25kW','esol.cl','~$1.950.000','https://www.esol.cl')">Seleccionar</button>
+        <a class="view-web" href="https://www.esol.cl" target="_blank">Ver web ↗</a>
+      </div>
+      <div class="pitem" data-cat="inv">
+        <div class="pinfo"><div class="pnm">Huawei SUN2000-100KTL-M1 — 100 kW</div><div class="pmeta">MPPT: 12 | Smart Logger | AI IV Curve Diagnosis | IP65 | 1100V</div></div>
+        <span class="pprice">~$6.200.000</span>
+        <button class="pick" onclick="addEq('inv','Huawei SUN2000-100KTL-M1 100kW','esol.cl','~$6.200.000','https://www.esol.cl')">Seleccionar</button>
+        <a class="view-web" href="https://www.esol.cl" target="_blank">Ver web ↗</a>
+      </div>
+      <div class="pitem" data-cat="pan">
+        <div class="pinfo"><div class="pnm">Canadian Solar CS6W-550MS HiKu6 — 550 Wp</div><div class="pmeta">Ef: 21.5% | Half-cell mono | IEC/UL certificado | Dim: 2278×1134</div></div>
+        <span class="pprice">~$92.000</span>
+        <button class="pick" onclick="addEq('pan','Canadian Solar CS6W-550MS 550Wp','esol.cl','~$92.000','https://www.esol.cl')">Seleccionar</button>
+        <a class="view-web" href="https://www.esol.cl" target="_blank">Ver web ↗</a>
+      </div>
+      <div class="pitem" data-cat="pan">
+        <div class="pinfo"><div class="pnm">Risen RSM150-8-665BMDG — 665 Wp Bifacial TOPCON</div><div class="pmeta">Ef: 21.8% | Doble vidrio | Bifacial ganancia 30% | IEC 61215/61730</div></div>
+        <span class="pprice">~$118.000</span>
+        <button class="pick" onclick="addEq('pan','Risen RSM150-8-665BMDG 665Wp Bifacial','esol.cl','~$118.000','https://www.esol.cl')">Seleccionar</button>
+        <a class="view-web" href="https://www.esol.cl" target="_blank">Ver web ↗</a>
+      </div>
+      <div class="pitem" data-cat="opt">
+        <div class="pinfo"><div class="pnm">SolarEdge P505-5R MC4 — Optimizador 500 Wp</div><div class="pmeta">Compatible inversores SE | MLPE | Seguridad a nivel módulo | IP68</div></div>
+        <span class="pprice">~$45.000</span>
+        <button class="pick" onclick="addEq('opt','SolarEdge P505-5R MC4 500Wp','esol.cl','~$45.000','https://www.esol.cl')">Seleccionar</button>
+        <a class="view-web" href="https://www.esol.cl" target="_blank">Ver web ↗</a>
+      </div>
+      <div class="pitem" data-cat="bat">
+        <div class="pinfo"><div class="pnm">LG Chem RESU10H — 9.8 kWh LiFePO4</div><div class="pmeta">48 V | 10 años garantía | IP55 | C-rate 0.5C | Compatible Fronius/SMA</div></div>
+        <span class="pprice">~$2.800.000</span>
+        <button class="pick" onclick="addEq('bat','LG Chem RESU10H 9.8kWh','esol.cl','~$2.800.000','https://www.esol.cl')">Seleccionar</button>
+        <a class="view-web" href="https://www.esol.cl" target="_blank">Ver web ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MACRO SOLAR -->
+  <div class="sup">
+    <div class="sup-hd">
+      <div style="display:flex;align-items:center;gap:11px">
+        <div class="sup-logo" style="background:#e3f2fd">⚡</div>
+        <div>
+          <div class="sup-nm">Macro Solar Chile</div>
+          <a class="sup-url" href="https://www.macrosolar.cl" target="_blank">🔗 www.macrosolar.cl ↗</a>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="bdg bok">Mayorista C&amp;I</span><span class="bdg binfo">Proyectos &gt;10 kWp</span></div>
+    </div>
+    <div class="sup-filters">
+      <button class="flt on" onclick="flt('macro','all',this)">Todos</button>
+      <button class="flt" onclick="flt('macro','inv',this)">Inversores</button>
+      <button class="flt" onclick="flt('macro','pan',this)">Módulos FV</button>
+      <button class="flt" onclick="flt('macro','est',this)">Estructuras</button>
+      <button class="flt" onclick="flt('macro','acc',this)">Accesorios</button>
+    </div>
+    <div class="plist" id="macro-list">
+      <div class="pitem" data-cat="inv">
+        <div class="pinfo"><div class="pnm">Sungrow SG10RT — 10 kW Trifásico</div><div class="pmeta">MPPT: 2 | Voc: 1100 V | IP65 | iSolarCloud | Compatible baterías</div></div>
+        <span class="pprice">~$880.000</span>
+        <button class="pick" onclick="addEq('inv','Sungrow SG10RT 10kW','macrosolar.cl','~$880.000','https://www.macrosolar.cl')">Seleccionar</button>
+        <a class="view-web" href="https://www.macrosolar.cl" target="_blank">Ver web ↗</a>
+      </div>
+      <div class="pitem" data-cat="inv">
+        <div class="pinfo"><div class="pnm">Sungrow SG50CX-P2 — 50 kW Trifásico 1500 V</div><div class="pmeta">MPPT: 5 | Smart String | IP66 | 1500 VDC | Diagnóstico IV</div></div>
+        <span class="pprice">~$3.450.000</span>
+        <button class="pick" onclick="addEq('inv','Sungrow SG50CX-P2 50kW','macrosolar.cl','~$3.450.000','https://www.macrosolar.cl')">Seleccionar</button>
+        <a class="view-web" href="https://www.macrosolar.cl" target="_blank">Ver web ↗</a>
+      </div>
+      <div class="pitem" data-cat="inv">
+        <div class="pinfo"><div class="pnm">Sungrow SG110CX — 110 kW Trifásico 1500 V</div><div class="pmeta">MPPT: 11 | Smart String MPPT | IP66 | Apto PMGD / 300 kWp</div></div>
+        <span class="pprice">~$6.800.000</span>
+        <button class="pick" onclick="addEq('inv','Sungrow SG110CX 110kW','macrosolar.cl','~$6.800.000','https://www.macrosolar.cl')">Seleccionar</button>
+        <a class="view-web" href="https://www.macrosolar.cl" target="_blank">Ver web ↗</a>
+      </div>
+      <div class="pitem" data-cat="inv">
+        <div class="pinfo"><div class="pnm">Sungrow SG250HX — 250 kW Trifásico 1500 V</div><div class="pmeta">MPPT: 12 | Para plantas PMGD hasta 300 kWp | 1500V max</div></div>
+        <span class="pprice">~$14.500.000</span>
+        <button class="pick" onclick="addEq('inv','Sungrow SG250HX 250kW','macrosolar.cl','~$14.500.000','https://www.macrosolar.cl')">Seleccionar</button>
+        <a class="view-web" href="https://www.macrosolar.cl" target="_blank">Ver web ↗</a>
+      </div>
+      <div class="pitem" data-cat="pan">
+        <div class="pinfo"><div class="pnm">JA Solar JAM72S30-555/MR — 555 Wp MBB</div><div class="pmeta">Ef: 21.2% | MBB Half-cell | IEC/MCS | Dim: 2278×1134 mm</div></div>
+        <span class="pprice">~$88.000</span>
+        <button class="pick" onclick="addEq('pan','JA Solar JAM72S30-555/MR 555Wp','macrosolar.cl','~$88.000','https://www.macrosolar.cl')">Seleccionar</button>
+        <a class="view-web" href="https://www.macrosolar.cl" target="_blank">Ver web ↗</a>
+      </div>
+      <div class="pitem" data-cat="pan">
+        <div class="pinfo"><div class="pnm">Trina Vertex DEG21C.20 — 600 Wp Bifacial TOPCON</div><div class="pmeta">Ef: 21.4% | Doble vidrio | 1500 V | Degradación ≤0.4%/año</div></div>
+        <span class="pprice">~$108.000</span>
+        <button class="pick" onclick="addEq('pan','Trina Vertex DEG21C.20 600Wp Bifacial','macrosolar.cl','~$108.000','https://www.macrosolar.cl')">Seleccionar</button>
+        <a class="view-web" href="https://www.macrosolar.cl" target="_blank">Ver web ↗</a>
+      </div>
+      <div class="pitem" data-cat="est">
+        <div class="pinfo"><div class="pnm">Estructura coplanar aluminio — Techo metálico (por módulo)</div><div class="pmeta">Riel anodizado 40×40 mm | Tornillería inox 304 | Inclinación fija</div></div>
+        <span class="pprice">~$18.000/mod</span>
+        <button class="pick" onclick="addEq('est','Estructura coplanar Al techo metálico','macrosolar.cl','~$18.000/mod','https://www.macrosolar.cl')">Seleccionar</button>
+        <a class="view-web" href="https://www.macrosolar.cl" target="_blank">Ver web ↗</a>
+      </div>
+      <div class="pitem" data-cat="est">
+        <div class="pinfo"><div class="pnm">Estructura ajustable 10–30° — Techo plano (set 2 módulos)</div><div class="pmeta">Aluminio 6063-T5 | 2 módulos/set | Antisombra | Fácil instalación</div></div>
+        <span class="pprice">~$42.000/set</span>
+        <button class="pick" onclick="addEq('est','Estructura inclinada ajustable 10-30° techo plano','macrosolar.cl','~$42.000/set','https://www.macrosolar.cl')">Seleccionar</button>
+        <a class="view-web" href="https://www.macrosolar.cl" target="_blank">Ver web ↗</a>
+      </div>
+      <div class="pitem" data-cat="acc">
+        <div class="pinfo"><div class="pnm">String Box 8E/1S 1000 VDC — Fusibles gPV incluidos</div><div class="pmeta">8 entradas · 1 salida | Fusibles 15A | IP65 | Riel DIN | Bloqueo DC</div></div>
+        <span class="pprice">~$85.000</span>
+        <button class="pick" onclick="addEq('acc','String Box 8E/1S 1000VDC c/fusibles','macrosolar.cl','~$85.000','https://www.macrosolar.cl')">Seleccionar</button>
+        <a class="view-web" href="https://www.macrosolar.cl" target="_blank">Ver web ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NATURA ENERGY -->
+  <div class="sup">
+    <div class="sup-hd">
+      <div style="display:flex;align-items:center;gap:11px">
+        <div class="sup-logo" style="background:#f1f8e9">🌱</div>
+        <div>
+          <div class="sup-nm">Natura Energy Chile</div>
+          <a class="sup-url" href="https://www.naturaenergy.cl" target="_blank">🔗 www.naturaenergy.cl ↗</a>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="bdg binfo">Residencial</span><span class="bdg bok">Híbridos + Baterías</span></div>
+    </div>
+    <div class="sup-filters">
+      <button class="flt on" onclick="flt('nat','all',this)">Todos</button>
+      <button class="flt" onclick="flt('nat','inv',this)">Inversores</button>
+      <button class="flt" onclick="flt('nat','pan',this)">Módulos FV</button>
+      <button class="flt" onclick="flt('nat','bat',this)">Baterías</button>
+      <button class="flt" onclick="flt('nat','acc',this)">Accesorios</button>
+    </div>
+    <div class="plist" id="nat-list">
+      <div class="pitem" data-cat="inv">
+        <div class="pinfo"><div class="pnm">Deye SUN-5K-SG03LP1-EU — 5 kW Híbrido</div><div class="pmeta">Off-grid + On-grid | LiFePO4 ready | WiFi app | Backup automático</div></div>
+        <span class="pprice">~$740.000</span>
+        <button class="pick" onclick="addEq('inv','Deye SUN-5K-SG03LP1-EU 5kW Híbrido','naturaenergy.cl','~$740.000','https://www.naturaenergy.cl')">Seleccionar</button>
+        <a class="view-web" href="https://www.naturaenergy.cl" target="_blank">Ver web ↗</a>
+      </div>
+      <div class="pitem" data-cat="inv">
+        <div class="pinfo"><div class="pnm">Sofar 12KTLX-G3 — 12 kW Trifásico</div><div class="pmeta">MPPT: 3 | Voc: 1000 V | IP65 | SolarmanBusiness | Anti-isla VDE</div></div>
+        <span class="pprice">~$920.000</span>
+        <button class="pick" onclick="addEq('inv','Sofar 12KTLX-G3 12kW','naturaenergy.cl','~$920.000','https://www.naturaenergy.cl')">Seleccionar</button>
+        <a class="view-web" href="https://www.naturaenergy.cl" target="_blank">Ver web ↗</a>
+      </div>
+      <div class="pitem" data-cat="inv">
+        <div class="pinfo"><div class="pnm">Goodwe GW20KT-DT — 20 kW Trifásico</div><div class="pmeta">MPPT: 4 | SEMS Portal | IP65 | Anti-isla VDE 0126 | RS485</div></div>
+        <span class="pprice">~$1.480.000</span>
+        <button class="pick" onclick="addEq('inv','Goodwe GW20KT-DT 20kW','naturaenergy.cl','~$1.480.000','https://www.naturaenergy.cl')">Seleccionar</button>
+        <a class="view-web" href="https://www.naturaenergy.cl" target="_blank">Ver web ↗</a>
+      </div>
+      <div class="pitem" data-cat="pan">
+        <div class="pinfo"><div class="pnm">Amerisolar AS-6M120-550W — 550 Wp Mono PERC</div><div class="pmeta">Ef: 21.0% | Dim: 2278×1134 mm | IEC 61215/61730 | 25a potencia</div></div>
+        <span class="pprice">~$86.000</span>
+        <button class="pick" onclick="addEq('pan','Amerisolar AS-6M120-550W 550Wp','naturaenergy.cl','~$86.000','https://www.naturaenergy.cl')">Seleccionar</button>
+        <a class="view-web" href="https://www.naturaenergy.cl" target="_blank">Ver web ↗</a>
+      </div>
+      <div class="pitem" data-cat="pan">
+        <div class="pinfo"><div class="pnm">Astronergy CHSM72M — 550 Wp TOPCON</div><div class="pmeta">Ef: 21.6% | Degradación ≤0.4%/año | Bifacial opcional | MBB</div></div>
+        <span class="pprice">~$96.000</span>
+        <button class="pick" onclick="addEq('pan','Astronergy CHSM72M 550Wp TOPCON','naturaenergy.cl','~$96.000','https://www.naturaenergy.cl')">Seleccionar</button>
+        <a class="view-web" href="https://www.naturaenergy.cl" target="_blank">Ver web ↗</a>
+      </div>
+      <div class="pitem" data-cat="bat">
+        <div class="pinfo"><div class="pnm">Pylontech US3000C — 3.55 kWh LiFePO4</div><div class="pmeta">48 V | Apilable hasta 8 unidades | 10 años garantía | IP20</div></div>
+        <span class="pprice">~$680.000</span>
+        <button class="pick" onclick="addEq('bat','Pylontech US3000C 3.55kWh','naturaenergy.cl','~$680.000','https://www.naturaenergy.cl')">Seleccionar</button>
+        <a class="view-web" href="https://www.naturaenergy.cl" target="_blank">Ver web ↗</a>
+      </div>
+      <div class="pitem" data-cat="bat">
+        <div class="pinfo"><div class="pnm">Pylontech Force H2 — 10 kWh Stack</div><div class="pmeta">48 V | 100 Ah | BMS integrado | Compatible multimarca | IP20</div></div>
+        <span class="pprice">~$1.850.000</span>
+        <button class="pick" onclick="addEq('bat','Pylontech Force H2 10kWh Stack','naturaenergy.cl','~$1.850.000','https://www.naturaenergy.cl')">Seleccionar</button>
+        <a class="view-web" href="https://www.naturaenergy.cl" target="_blank">Ver web ↗</a>
+      </div>
+      <div class="pitem" data-cat="acc">
+        <div class="pinfo"><div class="pnm">Kit Monitoreo SolarmanBusiness WiFi Logger</div><div class="pmeta">Compatible multimarca | App iOS/Android | API abierta | Cloud</div></div>
+        <span class="pprice">~$28.000</span>
+        <button class="pick" onclick="addEq('acc','Kit Monitoreo SolarmanBusiness WiFi','naturaenergy.cl','~$28.000','https://www.naturaenergy.cl')">Seleccionar</button>
+        <a class="view-web" href="https://www.naturaenergy.cl" target="_blank">Ver web ↗</a>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /t3 -->
+
+
+<!-- ══════════════════════════════════════
+   TAB 4 · NORMATIVA
+══════════════════════════════════════ -->
+<div id="t4" class="pane">
+<div style="display:flex;flex-direction:column;gap:1.25rem">
+
+  <div class="dbox">
+    <h4>📋 Marco Normativo Completo — Net-Billing Chile</h4>
+    <div class="di"><span class="dk">Ley base:</span><span class="dv">Ley N°20.936 — Transmisión eléctrica (2016)</span></div>
+    <div class="di"><span class="dk">Net-Billing:</span><span class="dv">Ley N°21.118 — modifica Ley 20.936, vigente desde 2019</span></div>
+    <div class="di"><span class="dk">Reglamento SEC:</span><span class="dv">DS N°57/2020 — ERNC y Pequeños Medios de Generación Distribuida</span></div>
+    <div class="di"><span class="dk">Potencia máxima:</span><span class="dv">300 kWp (ampliado desde 100 kW con Ley 21.118)</span></div>
+    <div class="di"><span class="dk">Categoría legal:</span><span class="dv">PMGD / Generación Distribuida Residencial y Comercial-Industrial</span></div>
+    <div class="di"><span class="dk">Medición:</span><span class="dv">Medidor bidireccional neto — homologado y provisto por distribuidora</span></div>
+    <div class="di"><span class="dk">Facturación:</span><span class="dv">Mensual — excedente acreditado al precio de nodo BT vigente</span></div>
+    <div class="di"><span class="dk">Precio inyección:</span><span class="dv">≈ 85–90 $/kWh (precio nodo BT, varía según distribuidora)</span></div>
+    <div class="di"><span class="dk">Exención IVA:</span><span class="dv">Inyecciones hasta 300 kWp exentas de IVA (Circular SII)</span></div>
+    <div class="di"><span class="dk">Distribuidoras:</span><span class="dv">Enel Distribución · CGE · Chilquinta · Cooperativas regionales</span></div>
+  </div>
+
+  <div class="g2">
+
+    <div class="card">
+      <div class="chead"><div class="icon">🏗️</div><h3>Proceso de Conexión — 7 Pasos</h3></div>
+      <div class="cbody">
+        <div class="steps">
+          <div class="step"><div class="snum ss">1</div><div class="scnt"><strong>Ingeniería básica y memoria de cálculo</strong><p>Proyecto firmado por Instalador Eléctrico Autorizado SEC clase A/B según potencia del sistema</p></div></div>
+          <div class="step"><div class="snum ss">2</div><div class="scnt"><strong>Solicitud formal a distribuidora</strong><p>Presentar proyecto completo. Plazo de respuesta distribuidora: ≤ 15 días hábiles</p></div></div>
+          <div class="step"><div class="snum ss">3</div><div class="scnt"><strong>Estudio de factibilidad técnica</strong><p>Distribuidora evalúa impacto en red. Puede exigir refuerzo si supera 100 kWp</p></div></div>
+          <div class="step"><div class="snum sn">4</div><div class="scnt"><strong>Instalación y puesta en marcha</strong><p>Ejecutar según proyecto aprobado con equipos homologados SEC. Pruebas de comisionamiento</p></div></div>
+          <div class="step"><div class="snum sn">5</div><div class="scnt"><strong>Declaración de Instalación (DI) ante SEC</strong><p>Obligatoria para sistemas &gt; 1.5 kW. Formulario F4 SEC online. Adjuntar planos y memoria</p></div></div>
+          <div class="step"><div class="snum sg">6</div><div class="scnt"><strong>Instalación medidor bidireccional</strong><p>La distribuidora instala el medidor neto (plazo ≤ 20 días desde DI aprobada)</p></div></div>
+          <div class="step"><div class="snum sg">7</div><div class="scnt"><strong>Inicio de régimen Net-Billing</strong><p>Sistema activo. Excedentes acreditados mensualmente en la boleta eléctrica</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="chead"><div class="icon">⚡</div><h3>Requisitos Técnicos SEC — Obligatorios</h3></div>
+      <div class="cbody" style="display:flex;flex-direction:column;gap:1rem">
+        <div class="dbox" style="border-radius:var(--r1);padding:13px 16px">
+          <h4 style="font-size:.76rem">Inversores — Homologación SEC</h4>
+          <div class="di"><span class="dk">Anti-isla:</span><span class="dv">IEEE 1547 / VDE 0126 — desconexión ≤ 2 s</span></div>
+          <div class="di"><span class="dk">Calidad onda:</span><span class="dv">THD &lt; 5% (IEEE 519)</span></div>
+          <div class="di"><span class="dk">Factor potencia:</span><span class="dv">FP ≥ 0.95 (ajustable Q(U))</span></div>
+          <div class="di"><span class="dk">Protecciones:</span><span class="dv">OV/UV, OF/UF, GFDI, anti-islanding</span></div>
+          <div class="di"><span class="dk">Grado protección:</span><span class="dv">≥ IP65 exterior / ≥ IP20 interior</span></div>
+        </div>
+        <div class="dbox" style="border-radius:var(--r1);padding:13px 16px">
+          <h4 style="font-size:.76rem">Cableado &amp; Protecciones DC/AC</h4>
+          <div class="di"><span class="dk">Cable DC:</span><span class="dv">H1Z2Z2-K 1.8 kV — doble aislación solar</span></div>
+          <div class="di"><span class="dk">Fusibles DC:</span><span class="dv">Tipo gPV (IEC 60269-6) ruptura ≥ 1000 VDC</span></div>
+          <div class="di"><span class="dk">Seccionador DC:</span><span class="dv">Obligatorio bajo carga, visible desde tablero</span></div>
+          <div class="di"><span class="dk">Puesta a tierra:</span><span class="dv">R ≤ 25 Ω (NCh Elec. 4/2003)</span></div>
+          <div class="di"><span class="dk">DPS DC:</span><span class="dv">Tipo 2 (Tipo 1+2 si &gt;40 kWp o zona alta keraunia)</span></div>
+          <div class="di"><span class="dk">ICP AC:</span><span class="dv">≥ 1.25 × Isc en tablero general</span></div>
+        </div>
+        <div class="alrt aw">⚠️ Proyectos &gt; 10 kWp requieren firma de Ingeniero Eléctrico o Civil Eléctrico habilitado ante SEC.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div><!-- /t4 -->
+
+
+<!-- ══════════════════════════════════════
+   TAB 5 · INFORME
+══════════════════════════════════════ -->
+<div id="t5" class="pane">
+  <div style="display:flex;justify-content:flex-end;margin-bottom:1.25rem">
+    <button class="btn bsol-btn" onclick="window.print()">🖨️ Imprimir Informe</button>
+  </div>
+
+  <div class="hero">
+    <div class="httl">Informe Técnico — Sistema Fotovoltaico Net-Billing · Ley N°21.118</div>
+    <div class="htxt">
+      <strong id="rp-n">Proyecto Solirian</strong> &nbsp;|&nbsp; Cliente: <strong id="rp-c">—</strong><br>
+      Sistema <strong id="rp-k">—</strong> kWp &nbsp;|&nbsp; <strong id="rp-m">—</strong> módulos de <strong id="rp-w">550</strong> Wp<br>
+      Región: <strong id="rp-r">RM</strong> &nbsp;|&nbsp; HSP: <strong id="rp-h">5.0</strong> hrs/día
+    </div>
+  </div>
+
+  <div class="g4 sp">
+    <div class="met msol"><div class="ml">Potencia pico</div><div class="mv"><span id="r1">0</span><span class="mu">kWp</span></div></div>
+    <div class="met"><div class="ml">Generación anual</div><div class="mv"><span id="r2">0</span><span class="mu">kWh</span></div></div>
+    <div class="met mgrn"><div class="ml">Ahorro anual</div><div class="mv sm"><span id="r3">$0</span></div></div>
+    <div class="met mink"><div class="ml">Payback</div><div class="mv"><span id="r4">—</span><span class="mu">años</span></div></div>
+  </div>
+
+  <div class="card sp">
+    <div class="chead"><div class="icon">📅</div><h3>Producción Mensual Estimada</h3></div>
+    <div class="cbody">
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Mes</th><th>Factor HSP</th><th>Generación (kWh)</th><th>Autoconsumo (kWh)</th><th>Inyección (kWh)</th><th>Ahorro ($)</th></tr></thead>
+          <tbody id="rp-mon"></tbody>
+          <tfoot><tr><td><strong>TOTAL ANUAL</strong></td><td>—</td><td id="rt-g">0</td><td id="rt-a">0</td><td id="rt-i">0</td><td id="rt-h2">$0</td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card sp">
+    <div class="chead"><div class="icon">📈</div><h3>Proyección Económica — 25 Años de Vida Útil</h3></div>
+    <div class="cbody">
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Año</th><th>Degradación</th><th>Generación (kWh)</th><th>Ahorro anual ($)</th><th>Ahorro acumulado ($)</th><th>Fase</th></tr></thead>
+          <tbody id="rp-life"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;padding:22px;color:var(--muted);font-size:.7rem;margin-top:1rem;border-top:1px solid var(--border)">
+    <strong style="color:var(--ink);font-family:'Syne',sans-serif;letter-spacing:.08em">SOLIRIAN — INGENIERÍA SOLAR AVANZADA</strong><br>
+    Patricio Vallejo · Constructor Civil &nbsp;·&nbsp; Calculadora Net-Billing Ley N°21.118 · Chile<br>
+    <em>Valores estimativos — sujetos a ingeniería definitiva y factibilidad distribuidora</em>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<!-- ═══════════ JAVASCRIPT ═══════════ -->
+<script>
+// ─────────────────────────────────────
+// CONSTANTES
+// ─────────────────────────────────────
+const HSP_MAP={
+  '15':6.2,'1':6.0,'2':6.5,'3':6.3,'4':5.8,'5':5.2,
+  '13':5.0,'6':4.8,'7':4.6,'16':4.4,'8':4.2,'9':4.0,
+  '14':3.8,'10':3.6,'11':3.2,'12':3.0
+};
+const RNAME={
+  '15':'XV Arica','1':'I Tarapacá','2':'II Antofagasta','3':'III Atacama',
+  '4':'IV Coquimbo','5':'V Valparaíso','13':'RM Metropolitana','6':'VI O\'Higgins',
+  '7':'VII Maule','16':'XVI Ñuble','8':'VIII Biobío','9':'IX Araucanía',
+  '14':'XIV Los Ríos','10':'X Los Lagos','11':'XI Aysén','12':'XII Magallanes'
+};
+const AREA_M={'400':1.94,'450':2.05,'500':2.25,'550':2.58,'600':2.78,'665':3.10};
+const MF=[0.85,0.90,1.0,1.05,1.1,1.15,1.15,1.1,1.05,1.0,0.90,0.85];
+const MN=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const PR=0.80, PINY=85, CWP=850, CO2F=0.000404;
+
+let hsp=5.0, precio=145, LR={};
+let dcCnt=0, acCnt=0, eqList=[];
+
+// ─────────────────────────────────────
+// TABS
+// ─────────────────────────────────────
+function goTab(id,btn){
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+  if(id==='t5') buildReport();
+}
+
+// ─────────────────────────────────────
+// DIMENSIONAMIENTO
+// ─────────────────────────────────────
+function updHSP(){
+  hsp=HSP_MAP[document.getElementById('p-reg').value]||5.0;
+  document.getElementById('d-hsp').innerText=hsp.toFixed(1)+' hrs/día';
+  calc();
+}
+function updTar(){
+  precio=parseFloat(document.getElementById('p-tar').value);
+  document.getElementById('d-pc').innerText=precio+' $/kWh';
+  const tx=document.getElementById('p-tar').selectedOptions[0].text.split('·')[0].trim();
+  document.getElementById('b-tar').innerText=tx;
+  calc();
+}
+function toggleI(){
+  const t=document.getElementById('p-tipo').value;
+  document.getElementById('lbl-c').innerText=t==='kWh'?'Consumo mensual (kWh)':'Monto boleta ($ CLP)';
+  calc();
+}
+function calc(){
+  const tipo=document.getElementById('p-tipo').value;
+  let val=parseFloat(document.getElementById('p-cons').value)||0;
+  const fa=parseFloat(document.getElementById('p-hab').value);
+  const wpM=parseFloat(document.getElementById('p-mod').value);
+  const reg=document.getElementById('p-reg').value;
+  let kwh=tipo==='CLP'?val/precio:val;
+  const potReq=(kwh/30)/(hsp*PR);
+  const nM=Math.ceil((potReq*1000)/wpM);
+  const kWp=(nM*wpM)/1000;
+  const area=nM*(AREA_M[String(wpM)]||2.58);
+  const genA=kWp*hsp*PR*365;
+  const ahoA=(genA*fa*precio)+(genA*(1-fa)*PINY);
+  const inyA=genA*(1-fa)*PINY;
+  const inv=kWp*1000*CWP;
+  const pay=inv/ahoA;
+  const a25=c25(genA,fa);
+  const co2=genA*CO2F;
+  const ckwh=inv/(genA*25);
+  // Límite 300 kWp
+  const over=kWp>300;
+  const bl=document.getElementById('b-lim');
+  bl.className=over?'bdg berr':'bdg bok';
+  bl.innerText=over?'⚠ EXCEDE 300 kWp':'✓ Dentro de 300 kWp';
+  // Métricas
+  S('m-kwp',kWp.toFixed(2)); S('m-mods',nM); S('m-area',area.toFixed(1));
+  S('m-genA',F(Math.round(genA))); S('m-kwm',F(Math.round(kwh)));
+  S('m-gm',F(Math.round(genA/12))+' kWh');
+  S('m-ahoA','$'+F(Math.round(ahoA))); S('m-inyA','$'+F(Math.round(inyA)));
+  S('m-pay',pay.toFixed(1)); S('m-a25','$'+F(Math.round(a25)));
+  S('m-co2',co2.toFixed(1)+' ton'); S('m-inv','$'+F(Math.round(inv)));
+  S('m-ckwh','$'+F(Math.round(ckwh)));
+  // Barra autoconsumo
+  const pa=Math.round(fa*100);
+  S('p-auto',pa); S('p-iny',100-pa);
+  document.getElementById('bar-a').style.width=pa+'%';
+  // Texto hábito
+  const hi=document.getElementById('r-hab');
+  if(fa>0.6) hi.innerText='☀️ Perfil Diurno: maximiza el ahorro por autoconsumo directo. Ideal para uso comercial o domiciliario activo en horario solar.';
+  else if(fa>0.35) hi.innerText='⚡ Perfil Mixto: balance equilibrado entre autoconsumo y venta de excedentes. Aplica para la mayoría de clientes residenciales y PYME.';
+  else hi.innerText='🌙 Perfil Nocturno/Industrial: mayor parte inyectada a la red. Conveniente bajo precio nodo Net-Billing vigente en Chile.';
+  // Resumen hero
+  document.getElementById('r-hero').innerHTML=
+    `Para un consumo de <strong>${F(Math.round(kwh))} kWh/mes</strong>, se proyecta una planta de
+    <strong>${kWp.toFixed(2)} kWp</strong> (${nM} módulos de ${wpM} Wp) en
+    <strong>${RNAME[reg]||''}</strong> (HSP ${hsp.toFixed(1)} h/día).
+    Generación anual estimada: <strong>${F(Math.round(genA))} kWh</strong>.
+    Ahorro anual Net-Billing: <strong>$${F(Math.round(ahoA))} CLP</strong>.
+    Payback estimado: <strong>${pay.toFixed(1)} años</strong>.`;
+  LR={kwh,kWp,nM,wpM,area,genA,ahoA,inyA,inv,pay,a25,co2,fa,reg,ckwh};
+}
+function c25(g,fa){let t=0;for(let i=0;i<25;i++){const x=g*Math.pow(0.995,i);t+=(x*fa*precio)+(x*(1-fa)*PINY);}return t;}
+
+// ─────────────────────────────────────
+// CABLEADO & CAÍDA DE TENSIÓN
+// ─────────────────────────────────────
+/*
+  FÓRMULAS:
+  DC (circuito bifilar / bipolar):   ΔV = (2 · L · I) / (σ · S)
+  AC monofásico (bifilar):           ΔV = (2 · L · I) / (σ · S)
+  AC trifásico (3 conductores act.): ΔV = (√3 · L · I) / (σ · S)
+  Donde σ = conductividad [m/(Ω·mm²)]
+  ΔV% = (ΔV / V_nominal) × 100
+  Sección mínima: S_min = (k · L · I) / (σ · V · limit/100)
+*/
+function addRow(type){
+  const cnt = type==='dc' ? ++dcCnt : ++acCnt;
+  const cid = `${type}-row-${cnt}`;
+  const vDef = type==='dc' ? document.getElementById('g-vdc').value : document.getElementById('g-vac').value;
+  const iDef = type==='dc' ? document.getElementById('g-idc').value : document.getElementById('g-iac').value;
+  const lim  = type==='dc' ? 1.5 : 3.0;
+  const wpCls= type==='dc' ? 'wdc' : 'wac';
+  const label= type==='dc' ? 'DC'  : 'AC';
+  const ncOpts= type==='dc'
+    ? `<option value="2" selected>2 — DC (pos + neg)</option>`
+    : `<option value="2">2 — Monofásico (fase+neutro)</option><option value="3" selected>3 — Trifásico (3 fases)</option>`;
+
+  const div=document.createElement('div');
+  div.id=cid; div.className='wcard';
+  div.innerHTML=`
+    <div class="whead" onclick="toggleBody('${cid}')">
+      <div class="whead-l">
+        <span class="wtype ${wpCls}">${label}</span>
+        <input class="wname" type="text" value="Tramo ${label}-${cnt}"
+          onclick="event.stopPropagation()" oninput="recalc()">
+        <span class="bdg ${type==='dc'?'bwarn':'binfo'}" style="font-size:.6rem">Límite ≤ ${lim}%</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div>
+          <div style="font-size:.58rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:3px">Caída de tensión</div>
+          <div class="vdbarw"><div class="vdbar vdb-bar" style="width:0%;background:var(--green)"></div></div>
+        </div>
+        <span class="wrpill wrp-none vdb-pill">—</span>
+        <button class="btn bred-btn bsm" onclick="event.stopPropagation();removeRow('${cid}')"
+          style="padding:5px 10px;min-width:unset">✕</button>
+      </div>
+    </div>
+    <div class="wbody" id="wb-${cid}">
+      <div class="wfields">
+        <div class="f">
+          <label>📏 Longitud del tramo (m)</label>
+          <input type="number" class="wl" value="10" min="0.1" step="1"
+            placeholder="ej: 25 m" oninput="recalc()">
+        </div>
+        <div class="f">
+          <label>⚡ Sección conductor (mm²)</label>
+          <select class="ws" onchange="recalc()">
+            <option value="2.5">2.5 mm²</option>
+            <option value="4">4 mm²</option>
+            <option value="6" selected>6 mm²</option>
+            <option value="10">10 mm²</option>
+            <option value="16">16 mm²</option>
+            <option value="25">25 mm²</option>
+            <option value="35">35 mm²</option>
+            <option value="50">50 mm²</option>
+            <option value="70">70 mm²</option>
+            <option value="95">95 mm²</option>
+          </select>
+        </div>
+        <div class="f">
+          <label>🔋 Tensión nominal (V)</label>
+          <input type="number" class="wv" value="${vDef}" min="1" oninput="recalc()">
+        </div>
+        <div class="f">
+          <label>💡 Corriente (A)</label>
+          <input type="number" class="wi" value="${iDef}" min="0.1" step="0.1" oninput="recalc()">
+        </div>
+        <div class="f">
+          <label>🔀 Conductores activos</label>
+          <select class="wnc" onchange="recalc()">${ncOpts}</select>
+        </div>
+        <div class="f">
+          <label>ΔV calculado (V)</label>
+          <input type="text" class="wdv" value="—" readonly>
+        </div>
+        <div class="f">
+          <label>ΔV (%)</label>
+          <input type="text" class="wdvp" value="—" readonly>
+        </div>
+        <div class="f">
+          <label>Estado norma</label>
+          <input type="text" class="west" value="—" readonly>
+        </div>
+      </div>
+      <div class="tip-box">
+        💡 <strong>Sección mínima recomendada:</strong>
+        <span class="w-rec">Ingresa longitud y corriente</span>
+        &nbsp;&mdash;&nbsp;
+        Para ΔV ≤ ${lim}% con conductor de
+        <span class="w-mat-lbl">Cu (σ=56)</span>
+      </div>
+    </div>`;
+  document.getElementById(type==='dc'?'rows-dc':'rows-ac').appendChild(div);
+  recalc();
+}
+
+function toggleBody(cid){
+  const b=document.getElementById('wb-'+cid);
+  b.style.display = b.style.display==='none' ? 'block' : 'none';
+}
+function removeRow(cid){
+  const e=document.getElementById(cid); if(e) e.remove();
+  recalc();
+}
+
+function recalc(){
+  const sigma = parseFloat(document.getElementById('g-mat').value);
+  const matLbl = sigma===56 ? 'Cu (σ=56)' : 'Al (σ=35)';
+  const tb = document.getElementById('tbl-vd');
+  tb.innerHTML = '';
+  let tDC=0, tAC=0, n=0;
+
+  ['dc','ac'].forEach(type=>{
+    const lim  = type==='dc' ? 1.5 : 3.0;
+    let typeSum= 0;
+
+    document.getElementById('rows-'+type).querySelectorAll('.wcard').forEach(card=>{
+      n++;
+      const name= card.querySelector('.wname').value;
+      const L   = parseFloat(card.querySelector('.wl').value) || 0;
+      const S   = parseFloat(card.querySelector('.ws').value) || 6;
+      const V   = parseFloat(card.querySelector('.wv').value) || 1;
+      const I   = parseFloat(card.querySelector('.wi').value) || 0;
+      const nc  = parseInt(card.querySelector('.wnc').value)  || 2;
+      // Coeficiente: 2 para DC/monofásico, √3 para trifásico
+      const k   = nc===3 ? Math.sqrt(3) : 2;
+      const dV  = (k * L * I) / (sigma * S);
+      const dvp = V > 0 ? (dV / V) * 100 : 0;
+      typeSum  += dvp;
+      // Sección mínima
+      const sMin= (k * L * I) / (sigma * V * (lim/100));
+      const SEC =[2.5,4,6,10,16,25,35,50,70,95,120];
+      let sRec  ='> 120'; for(const s of SEC){if(s>=sMin){sRec=s;break;}}
+
+      // Update card header visuals
+      const pill= card.querySelector('.vdb-pill');
+      const bar = card.querySelector('.vdb-bar');
+      const pct = (dvp/lim)*100;
+      pill.innerText = dvp.toFixed(2)+'%';
+      if(dvp <= lim*0.70){
+        pill.className='wrpill wrp-ok vdb-pill';
+        card.className='wcard wok';
+        bar.style.background='var(--green)';
+      } else if(dvp <= lim){
+        pill.className='wrpill wrp-warn vdb-pill';
+        card.className='wcard wwarn';
+        bar.style.background='var(--amber)';
+      } else {
+        pill.className='wrpill wrp-err vdb-pill';
+        card.className='wcard werr';
+        bar.style.background='var(--red)';
+      }
+      bar.style.width = Math.min(pct,100)+'%';
+
+      // Update input fields
+      card.querySelector('.wdv').value  = dV.toFixed(3)+' V';
+      const dvpI = card.querySelector('.wdvp');
+      dvpI.value = dvp.toFixed(2)+'%';
+      dvpI.className = 'wdvp '+(dvp<=lim*0.7?'fok':dvp<=lim?'fwarn':'ferr');
+      const estI = card.querySelector('.west');
+      estI.value = dvp<=lim ? (dvp<=lim*0.7?'✓ Cumple norma':'⚠ Cerca del límite') : '✗ EXCEDE límite';
+      estI.className = 'west '+(dvp<=lim*0.7?'fok':dvp<=lim?'fwarn':'ferr');
+      // Tip
+      card.querySelector('.w-rec').innerText = sRec+' mm²';
+      card.querySelector('.w-mat-lbl').innerText = matLbl;
+
+      // Summary table row
+      const stLbl= dvp<=lim ? (dvp<=lim*0.7?'✓ OK':'⚠ Límite') : '✗ EXCEDE';
+      const stCls= dvp<=lim*0.7?'bok':dvp<=lim?'bwarn':'berr';
+      const tr=document.createElement('tr');
+      tr.style.cssText = dvp>lim?'background:var(--red-lt)':dvp>lim*0.7?'background:var(--amber-lt)':'';
+      tr.innerHTML=`
+        <td><strong>${n}</strong></td>
+        <td><strong>${name}</strong></td>
+        <td><span class="bdg ${type==='dc'?'bwarn':'binfo'}">${type.toUpperCase()}</span></td>
+        <td><strong>${L} m</strong></td>
+        <td>${S} mm²</td>
+        <td>${I} A</td>
+        <td>${V} V</td>
+        <td>${dV.toFixed(3)} V</td>
+        <td style="font-weight:800;color:${dvp>lim?'var(--red)':dvp>lim*0.7?'var(--amber)':'var(--green)'}">
+          ${dvp.toFixed(2)}%</td>
+        <td>≤ ${lim}%</td>
+        <td><span class="bdg ${stCls}">${stLbl}</span></td>`;
+      tb.appendChild(tr);
+    });
+
+    if(type==='dc') tDC=typeSum; else tAC=typeSum;
+    const ok = typeSum <= lim;
+    document.getElementById('sum-'+type).innerHTML=`
+      <div class="alrt ${ok?'ag':'ae'}" style="margin-top:8px">
+        ${ok?'✓':'✗'} Caída acumulada tramos <strong>${type.toUpperCase()}</strong>:
+        <strong>${typeSum.toFixed(2)}%</strong> — Límite: ${lim}%
+        <span class="bdg ${ok?'bok':'berr'}" style="margin-left:8px">${ok?'CUMPLE':'NO CUMPLE'}</span>
+      </div>`;
+  });
+
+  // Panel total
+  const tot=tDC+tAC; const tok=tot<=3.0;
+  document.getElementById('vd-total').innerHTML=`
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:10px">
+      <div class="met ${tDC<=1.5?'mgrn':''}">
+        <div class="ml">ΔV total DC</div>
+        <div class="mv" style="color:${tDC<=1.5?'var(--green)':'var(--red)'}">
+          ${tDC.toFixed(2)}<span class="mu">% (≤1.5%)</span></div></div>
+      <div class="met ${tAC<=3.0?'mgrn':''}">
+        <div class="ml">ΔV total AC</div>
+        <div class="mv" style="color:${tAC<=3.0?'var(--green)':'var(--red)'}">
+          ${tAC.toFixed(2)}<span class="mu">% (≤3.0%)</span></div></div>
+      <div class="met" style="border-color:${tok?'var(--green)':'var(--red)'}">
+        <div class="ml">ΔV total sistema</div>
+        <div class="mv" style="color:${tok?'var(--green)':'var(--red)'}">
+          ${tot.toFixed(2)}<span class="mu">% (≤3.0%)</span></div></div>
+    </div>
+    <div class="alrt ${tok?'ag':'ae'}">
+      ${tok
+        ? '✓ <strong>Sistema CUMPLE</strong> la norma SEC / NCh Elec.4 — caída de tensión total dentro del límite permitido.'
+        : '✗ <strong>Sistema NO CUMPLE</strong> — aumentar sección de conductores en los tramos que exceden el límite normativo.'}
+    </div>`;
+}
+
+// ─────────────────────────────────────
+// EQUIPOS
+// ─────────────────────────────────────
+const ET={inv:'Inversor',pan:'Módulo FV',opt:'Optimizador',bat:'Batería',est:'Estructura',acc:'Accesorio'};
+
+function addEq(type,name,prov,price,url){
+  eqList.push({type,name,prov,price,url});
+  if(type==='inv'){document.getElementById('sel-i').classList.add('hit');document.getElementById('si-txt').innerText=name+' — '+price;}
+  if(type==='pan'){document.getElementById('sel-p').classList.add('hit');document.getElementById('sp-txt').innerText=name+' — '+price;}
+  renderEq();
+}
+function removeEq(i){
+  const it=eqList[i]; eqList.splice(i,1);
+  if(it.type==='inv'&&!eqList.find(e=>e.type==='inv')){document.getElementById('sel-i').classList.remove('hit');document.getElementById('si-txt').innerText='No seleccionado';}
+  if(it.type==='pan'&&!eqList.find(e=>e.type==='pan')){document.getElementById('sel-p').classList.remove('hit');document.getElementById('sp-txt').innerText='No seleccionado';}
+  renderEq();
+}
+function renderEq(){
+  const tb=document.getElementById('eq-tb');
+  const em=document.getElementById('eq-empty');
+  tb.innerHTML='';
+  if(!eqList.length){em.style.display='block';return;}
+  em.style.display='none';
+  eqList.forEach((e,i)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td><span class="bdg binfo">${ET[e.type]||e.type}</span></td>
+      <td><strong>${e.name}</strong></td>
+      <td><a href="${e.url}" target="_blank" style="color:var(--blue);font-weight:600;text-decoration:none">🔗 ${e.prov}</a></td>
+      <td style="color:var(--green);font-weight:700">${e.price}</td>
+      <td><a class="btn bink-btn bsm" href="${e.url}" target="_blank" style="text-decoration:none">Ver web ↗</a></td>
+      <td><button class="btn bred-btn bsm" onclick="removeEq(${i})">✕</button></td>`;
+    tb.appendChild(tr);
+  });
+}
+function flt(sid,cat,btn){
+  document.getElementById(sid+'-list').querySelectorAll('.pitem').forEach(it=>{
+    it.style.display=(cat==='all'||it.dataset.cat===cat)?'flex':'none';
+  });
+  btn.closest('.sup-filters').querySelectorAll('.flt').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+// ─────────────────────────────────────
+// INFORME
+// ─────────────────────────────────────
+function buildReport(){
+  const r=LR; if(!r.kWp) return;
+  S('rp-n',document.getElementById('p-nom').value);
+  S('rp-c',document.getElementById('p-cli').value);
+  S('rp-k',r.kWp.toFixed(2)); S('rp-m',r.nM);
+  S('rp-w',r.wpM); S('rp-r',RNAME[r.reg]||''); S('rp-h',hsp.toFixed(1));
+  S('r1',r.kWp.toFixed(2)); S('r2',F(Math.round(r.genA)));
+  S('r3','$'+F(Math.round(r.ahoA))); S('r4',r.pay.toFixed(1));
+  // Tabla mensual
+  const mb=document.getElementById('rp-mon'); mb.innerHTML='';
+  let tg=0,ta=0,ti=0,th=0;
+  const mfs=MF.reduce((a,b)=>a+b,0);
+  const bm=r.genA/12;
+  MN.forEach((m,i)=>{
+    const gen=bm*MF[i]*(12/mfs);
+    const au=gen*r.fa; const iny=gen*(1-r.fa);
+    const aho=au*precio+iny*PINY;
+    tg+=gen; ta+=au; ti+=iny; th+=aho;
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td><strong>${m}</strong></td><td>${MF[i].toFixed(2)}</td>
+      <td>${F(Math.round(gen))}</td><td>${F(Math.round(au))}</td>
+      <td>${F(Math.round(iny))}</td><td>$${F(Math.round(aho))}</td>`;
+    mb.appendChild(tr);
+  });
+  S('rt-g',F(Math.round(tg))); S('rt-a',F(Math.round(ta)));
+  S('rt-i',F(Math.round(ti))); S('rt-h2','$'+F(Math.round(th)));
+  // Proyección 25 años
+  const lb=document.getElementById('rp-life'); lb.innerHTML='';
+  let cum=0;
+  for(let yr=1;yr<=25;yr++){
+    const deg=Math.pow(0.995,yr-1);
+    const gen=r.genA*deg;
+    const aho=(gen*r.fa*precio)+(gen*(1-r.fa)*PINY);
+    cum+=aho;
+    if(yr===1||yr%5===0||yr===25){
+      const paid=cum>=r.inv;
+      const fase=yr<=5?'Inicio':yr<=15?'Crecimiento':'Madurez';
+      const faseCls=yr<=5?'binfo':yr<=15?'bwarn':'bok';
+      const tr=document.createElement('tr');
+      if(paid && yr>1 && (cum-aho)<r.inv) tr.style.background='var(--green-lt)';
+      tr.innerHTML=`
+        <td><strong>${yr}</strong></td>
+        <td>${(deg*100).toFixed(1)}%</td>
+        <td>${F(Math.round(gen))}</td>
+        <td>$${F(Math.round(aho))}</td>
+        <td style="font-weight:700;color:${paid?'var(--green)':'inherit'}">
+          $${F(Math.round(cum))}
+          ${paid?'<span class="bdg bok" style="margin-left:6px">✓ Recuperado</span>':''}</td>
+        <td><span class="bdg ${faseCls}">${fase}</span></td>`;
+      lb.appendChild(tr);
+    }
+  }
+}
+
+// ─────────────────────────────────────
+// UTILS
+// ─────────────────────────────────────
+function S(id,v){const e=document.getElementById(id);if(e)e.innerHTML=v;}
+function F(n){return n.toLocaleString('es-CL');}
+
+// ─────────────────────────────────────
+// INIT
+// ─────────────────────────────────────
+window.addEventListener('DOMContentLoaded',()=>{
+  updTar(); updHSP(); calc();
+  // Tramos de ejemplo precargados
+  addRow('dc'); addRow('dc'); addRow('ac');
+});
+</script>
+</body>
+</html>
